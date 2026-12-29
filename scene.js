@@ -182,7 +182,7 @@ function draw() {
         [ring[j], ring[k], lid[k], lid[j]],
         col + "99",
         1,
-        j === 2 ? "#142939" : "#0a131e",
+        j === 2 ? "#153831" : "#0b1d1a",
       );
       line([mix(ring[j], lid[j], 0.35), mix(ring[k], lid[k], 0.35)], col, 1.5);
     }

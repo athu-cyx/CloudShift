@@ -1,8 +1,8 @@
 #film,
 #send,
 #inject {
-  background: linear-gradient(115deg, #dacfff, #9381f7);
-  color: #150c2b;
+  background: linear-gradient(115deg, #d1fdf5, #86f2df);
+  color: #0d2a25;
   font-weight: 650;
 }
 #film {
@@ -26,20 +26,20 @@
 }
 .tabs a {
   padding: 8px 13px;
-  border: 1px solid #ad9cff44;
-  background: #151329c9;
+  border: 1px solid #a0fbeb44;
+  background: #142824c9;
   border-radius: 24px;
-  color: #f4efff;
+  color: #f0fefc;
 }
 .tabs a:hover {
-  background: #56428a;
-  box-shadow: 0 0 22px #866cff44;
+  background: #45877b;
+  box-shadow: 0 0 22px #72f9e144;
 }
 .tabs #export {
   margin-left: auto;
   font-size: 13px;
-  background: #171428;
-  color: #dedaff;
+  background: #152724;
+  color: #dbfef7;
 }
 .console,
 .duo {
@@ -65,7 +65,7 @@
 }
 .window input,
 .duo input {
-  background: #0b0a16;
+  background: #0a1614;
   color: white;
   border: 1px solid #ffffff22;
   border-radius: 10px;
@@ -81,7 +81,7 @@
   width: 88px;
 }
 #prices span {
-  color: #aaa6c0;
+  color: #a7bfbb;
 }
 #prices label {
   margin-bottom: 6px;
@@ -98,11 +98,11 @@
 }
 .costbar div {
   height: 100%;
-  background: linear-gradient(90deg, #7865f5, #a592ff);
+  background: linear-gradient(90deg, #6befd7, #96fbe9);
   transition: 0.3s;
 }
 #cost1 {
-  background: #64b5ff;
+  background: #6af9df;
 }
 #cost2 {
   background: #63e8ce;
@@ -112,7 +112,7 @@
   color: var(--ice);
 }
 #map {
-  background: radial-gradient(ellipse, #47327c55, transparent 75%);
+  background: radial-gradient(ellipse, #35796d55, transparent 75%);
   overflow: hidden;
 }
 .earth {
@@ -178,13 +178,13 @@
   width: 90%;
   padding: 12px 15px;
   border-radius: 14px;
-  background: #212038;
+  background: #213733;
   margin: 6px 0;
   overflow-wrap: anywhere;
   animation: arrive 0.3s;
 }
 #thread .mine {
-  background: #48387a;
+  background: #3b776c;
   margin-left: auto;
 }
 #screen {
@@ -198,9 +198,9 @@
   border-radius: 0;
   background: radial-gradient(
     ellipse at 73% 48%,
-    #332373,
-    #0c0921 59%,
-    #050512 100%
+    #267063,
+    #0a201c 59%,
+    #06110f 100%
   );
 }
 body:has(#screen[open]) {
@@ -238,7 +238,7 @@ body:has(#screen[open]) {
 }
 .visual svg {
   width: 100%;
-  filter: drop-shadow(0 0 11px #8172ff77);
+  filter: drop-shadow(0 0 11px #78f9e277);
 }
 .visual polyline {
   stroke-dasharray: 1;
@@ -247,7 +247,7 @@ body:has(#screen[open]) {
 .narrative {
   animation: arrive 0.85s both;
   width: 55%;
-  text-shadow: 0 4px 22px #090621;
+  text-shadow: 0 4px 22px #07201b;
 }
 .narrative h2 {
   font-size: clamp(29px, 4.8vw, 86px);
@@ -258,14 +258,14 @@ body:has(#screen[open]) {
 .narrative strong {
   font: italic 500 clamp(50px, 8.7vw, 142px) / 1.1 Georgia;
   letter-spacing: -0.06em;
-  color: #c2abff;
+  color: #aefcee;
   display: block;
   animation: arrive 0.8s 0.25s both;
 }
 .narrative p {
   font-size: clamp(16px, 1.45vw, 26px);
   max-width: 460px;
-  color: #e0ddf8;
+  color: #def7f2;
   margin-top: 22px;
   animation: arrive 0.8s 0.48s both;
 }
@@ -276,7 +276,7 @@ body:has(#screen[open]) {
 }
 #track div {
   height: 100%;
-  background: linear-gradient(90deg, #8a70ff, #76ffee);
+  background: linear-gradient(90deg, #76f9e2, #76ffee);
   box-shadow: 0 0 18px #5efeff;
 }
 .towers {
@@ -287,7 +287,7 @@ body:has(#screen[open]) {
 .towers i {
   height: var(--h);
   flex: 1;
-  background: linear-gradient(#ffb493, #7d53ec, transparent);
+  background: linear-gradient(#ffb493, #59e6cd, transparent);
   animation: rise 1s calc(0.06s * var(--i)) backwards;
   transform-origin: bottom;
 }

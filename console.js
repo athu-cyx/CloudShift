@@ -58,7 +58,7 @@ function globe() {
   return (
     '<svg class="earth" viewBox="0 0 900 370" aria-hidden="true"><path d="' +
     land +
-    '" fill="#463876" stroke="#9282cf" stroke-width=".95"/>' +
+    '" fill="#3a7469" stroke="#85ccbf" stroke-width=".95"/>' +
     points
       .map(
         ([x, y], i) =>
@@ -377,7 +377,7 @@ async function launch() {
   $("film").disabled = false;
   const graph = (run) =>
     '<svg viewBox="0 0 900 360">' +
-    curve(rows, "rps", "#d5bfff") +
+    curve(rows, "rps", "#c2fcf2") +
     curve(run.rows, "done", "#67ffe6") +
     "</svg>";
   const bars = (run) =>

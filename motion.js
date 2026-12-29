@@ -12,127 +12,45 @@ let paused = reduced.matches,
   py = 0,
   targetX = 0,
   targetY = 0;
-const stars = Array.from({ length: 220 }, () => [
-  Math.random(),
-  Math.random(),
-  Math.random(),
-]);
-// Layered procedural eclipse and terrain. No video downloads or external assets.
-function draw() {
-  const phone = w < 720,
-    x = w * (phone ? 0.84 : 0.715) + px * 13,
-    r = Math.min(w * 0.148, h * 0.27),
-    y = Math.max(101 + r, h * (phone ? 0.37 : 0.438)) + py * 7;
-  g.fillStyle = "#080812";
-  g.fillRect(0, 0, w, h);
-  const fill = (x, y, r, stops) => {
-    const grad = g.createRadialGradient(x, y, 0, x, y, r);
-    stops.forEach(([k, c]) => grad.addColorStop(k, c));
-    g.fillStyle = grad;
-    g.fillRect(x - r, y - r, 2 * r, 2 * r);
-  };
-  fill(x, y, r * 3.7, [
-    [0, "#9974ff"],
-    [0.3, "#573bb6"],
-    [0.65, "#241658"],
-    [1, "#180e3400"],
-  ]);
-  stars.forEach(([u, v, a]) => {
-    g.fillStyle =
-      "rgba(235,227,255," +
-      (0.45 + 0.32 * Math.sin(3 * a + t * 1.6 + u * 18)) +
-      ")";
-    g.fillRect(u * w + px * a * 14, v * 0.86 * h, a * 1.7, a * 1.7);
-  });
-  g.save();
-  g.translate(x, y);
-  g.rotate(-0.22);
-  g.scale(1, 0.165);
-  fill(0, 0, r * 2.9, [
-    [0, "#fff7ff"],
-    [0.49, "#c3adffbb"],
-    [1, "#b167ff00"],
-  ]);
-  g.restore();
-  g.save();
-  g.beginPath();
-  g.arc(x, y, r, 0, Math.PI * 2);
-  g.shadowColor = "#cdafff";
-  g.shadowBlur = 25;
-  g.fillStyle = "#161029";
-  g.fill();
-  g.shadowBlur = 0;
-  g.clip();
-  fill(x - r * 0.38, y - r * 0.35, r * 1.56, [
-    [0, "#070812"],
-    [0.62, "#171234"],
-    [0.87, "#513595"],
-    [1, "#d1a7ff"],
-  ]);
-  g.restore();
-  g.save();
-  g.translate(x, y);
-  g.rotate(-0.22);
-  for (let k = 0; k < 7; k++) {
-    g.beginPath();
-    g.ellipse(
-      0,
-      0,
-      r * (1.6 + k * 0.074),
-      r * (0.17 + k * 0.009),
-      0,
-      -0.34,
-      Math.PI + 0.34,
-    );
-    g.strokeStyle = [
-      "#f6eaff",
-      "#b9b1ff99",
-      "#fff4",
-      "#f5aaff66",
-      "#ffffff33",
-      "#fff2",
-      "#ccc2ff33",
-    ][k];
-    g.lineWidth = k === 0 ? 1.8 : 1;
-    g.stroke();
-  }
-  const f = (t * 0.45) % (Math.PI * 2);
-  if (f < Math.PI)
-    fill(Math.cos(f) * 1.6 * r, Math.sin(f) * r * 0.17, 12, [
-      [0, "#fff"],
-      [0.2, "#fff9ec"],
-      [1, "#ffafff00"],
-    ]);
-  g.restore();
-  for (let j = 0; j < 22; j++) {
-    const z = j / 21;
-    g.beginPath();
-    for (let i = 0; i <= w + 8; i += 8) {
-      const u = i / w,
-        phase = u * 13 + 0.8 * z + px * 0.18;
-      const v =
-        h *
-        (0.613 +
-          0.33 * z +
-          0.053 * Math.sin(phase + t * 0.32) +
-          0.045 * Math.cos(u * 21 - z * 5 + t * 0.23) +
-          0.018 * Math.sin(phase * 3 + z * 4 - t * 0.32) -
-          0.17 * Math.abs(u - 0.68) * 2);
-      if (i === 0) g.moveTo(i, v);
-      else g.lineTo(i, v);
-    }
-    g.lineTo(w + 8, h);
-    g.lineTo(0, h);
-    g.fillStyle =
-      "rgb(" + (45 - z * 36) + "," + (30 - z * 21) + "," + (96 - z * 76) + ")";
-    g.fill();
-    g.strokeStyle =
-      "rgba(165,142,255," +
-      (0.15 + 0.4 * (1 - z) * (0.5 + 0.5 * Math.cos(j * 0.35 - t))) +
-      ")";
-    g.lineWidth = 0.85;
-    g.stroke();
-  }
+function draw(){
+ g.clearRect(0,0,w,h)
+ const mobile=w<725,scale=mobile?Math.min(w/825,.62):Math.min(w/1320,1.05)
+ g.save()
+ g.translate(w*(mobile?.87:.645)+px*10,(mobile?193:210)+py*6)
+ g.scale(scale,scale)
+ const pt=(x,y,z=0)=>[(x-y)*.866,(x+y)*.4-z]
+ function line(coords,col,l=1,fill){
+ g.beginPath();coords.forEach((v,i)=>g[i?'lineTo':'moveTo'](...pt(...v)))
+ if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+ g.strokeStyle=col;g.lineWidth=l;g.stroke()
+ }
+ for(let i=-540;i<=540;i+=36){
+ line([[i,-640],[i,640]],'#22665920')
+ line([[-640,i],[640,i]],'#22665920')
+ }
+ const nodes=[[-145,10,3],[0,-145,2],[148,-60,2],[64,125,2],[0,0,5]]
+ for(let k=0;k<4;k++){
+ const [x,y]=nodes[k]
+ line([[x,y],[x,0],[0,0]],'#168474',2)
+ const p=(t*.5+k*.33)%1
+ g.beginPath();g.arc(...pt(x*Math.min(1,2-2*p),y*Math.max(0,1-2*p)),5,0,2*Math.PI);g.fillStyle='#ff602d';g.fill()
+ }
+ function tile(x,y,z,r,d,fire){
+ const corners=[[x-r,y-r,z],[x+r,y-r,z],[x+r,y+r,z],[x-r,y+r,z]],top=corners.map(([a,b])=>[a,b,z+d])
+ for(let i=1;i<3;i++){
+ line([corners[i],corners[i+1],top[i+1],top[i]],'#093f3c',1,fire?(i===1?'#cf4414':'#f65c21'):(i===1?'#0a3f3e':'#126561'))
+ for(let j=0;j<3;j++)line([[x-r+7+6*j,y+r,z+5],[x-r+10+6*j,y+r,z+5]],'#92f6cb',2)
+ }
+ line(top,'#0e4844',1,fire?'#ff9863':'#a3dfcd')
+ line(top.map(([a,b,c])=>[x+(a-x)*.72,y+(b-y)*.72,c]),fire?'#fff4cb':'#25776c',1.4,fire?'#f96023':'#71c1ae')
+ }
+ nodes.sort((a,b)=>a[0]+a[1]-b[0]-b[1]).forEach(([x,y,n],i)=>{
+ if(mobile&&n!==5)return
+ const r=n===5?41:25
+ tile(x,y,0,r+6,5,false)
+ for(let j=0;j<n;j++)tile(x,y,9+j*(n===5?19:16)+Math.sin(t*1.7+i+j*.33)*3,r,12,n===5&&j===4)
+ })
+ g.restore()
 }
 function run(now) {
   if (now - last > 49) {

@@ -9,7 +9,7 @@ import {
   parseCSV,
   csv,
 } from "./engine.js?v=5";
-import { controls, paint, frame, solve, updateBase } from "./console.js";
+import { controls, paint, frame, solve, updateBase } from "./console.js?v=6";
 const $ = (id) => document.getElementById(id),
   fmt = (n) => n.toLocaleString("en-US"),
   money = (n) => "$" + n.toFixed(2),
@@ -97,7 +97,7 @@ function chart() {
     w +
     " " +
     h +
-    '"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#9078ff" stop-opacity=".25"/><stop offset="1" stop-color="#9078ff" stop-opacity=".01"/></linearGradient></defs>';
+    '"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ff7841" stop-opacity=".25"/><stop offset="1" stop-color="#ff7841" stop-opacity=".01"/></linearGradient></defs>';
   for (let i = 0; i <= 4; i++) {
     const value = (i * max) / 4;
     html +=
@@ -131,7 +131,7 @@ function chart() {
         (H - 10) +
         '" width="' +
         dx +
-        '" fill="#a185ff19"/>';
+        '" fill="#ff784119"/>';
   });
   for (const i of [1, 2, 0]) {
     const line = series[i]
@@ -150,7 +150,7 @@ function chart() {
         'Z"/>';
     html +=
       '<path fill="none" stroke="' +
-      ["#f6bf91", "#af91ff", "#56e8d2"][i] +
+      ["#f6f1c8", "#ff8957", "#56e8d2"][i] +
       '" ' +
       (i === 0
         ? 'stroke-dasharray="4 5" stroke-width="1.4"'
@@ -249,7 +249,7 @@ function refresh(
     money(Math.abs(delta)) +
     (delta < 0 ? " saved" : " extra") +
     " per modelled month.";
-  $("finding").style.color = gain < 0 ? "#af91ff" : "";
+  $("finding").style.color = gain < 0 ? "#ff8957" : "";
   const fault = a.rows.find((x) => x.fault !== "none"),
     q = a.rows.find((x) => x.backlog),
     lost = a.rows.find((x) => x.loss),

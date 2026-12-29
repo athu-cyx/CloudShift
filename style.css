@@ -3,16 +3,16 @@
 }
 body {
   margin: 0;
-  color: #edf1f5;
+  color: #edf5f3;
   background:
-    radial-gradient(ellipse at 75% 0, #14232b, transparent 51%), #090d12;
+    radial-gradient(ellipse at 75% 0, #14232b, transparent 51%), #091210;
   font:
     15px/1.5 Arial,
     sans-serif;
   color-scheme: dark;
 }
 header {
-  border-bottom: 1px solid #273038;
+  border-bottom: 1px solid #283735;
 }
 header > div,
 main {
@@ -47,16 +47,16 @@ output,
 footer {
   font: 12px monospace;
   letter-spacing: 0.06em;
-  color: #9eb0be;
+  color: #9fbdb7;
 }
 button,
 input {
   font: inherit;
 }
 button {
-  color: #d8e0e8;
-  background: #151d26;
-  border: 1px solid #303b44;
+  color: #d9e7e5;
+  background: #162523;
+  border: 1px solid #314340;
   border-radius: 9px;
   padding: 10px 15px;
   cursor: pointer;
@@ -105,9 +105,9 @@ em {
 form {
   display: flex;
   padding: 6px;
-  border: 1px solid #415260;
+  border: 1px solid #425f5a;
   border-radius: 15px;
-  background: #141d26;
+  background: #152522;
 }
 #idea {
   background: none;
@@ -137,7 +137,7 @@ form:focus-within {
   background: transparent;
 }
 #notice {
-  color: #b3c0cc;
+  color: #b4cbc7;
   font-size: 13px;
   margin-bottom: 16px;
 }
@@ -148,8 +148,8 @@ form:focus-within {
   gap: 16px;
 }
 .panel {
-  background: #10171ff5;
-  border: 1px solid #283540;
+  background: #111e1cf5;
+  border: 1px solid #293f3b;
   border-radius: 18px;
   min-width: 0;
   overflow: hidden;
@@ -175,7 +175,7 @@ h2 {
 }
 .map .top {
   padding: 12px 22px;
-  border-bottom: 1px solid #273440;
+  border-bottom: 1px solid #283f3b;
 }
 .badge {
   color: #baff75;
@@ -186,7 +186,7 @@ h2 {
 }
 .canvas {
   background:
-    radial-gradient(#293846 1px, transparent 1px) 0 0/18px 18px,
+    radial-gradient(#2a4540 1px, transparent 1px) 0 0/18px 18px,
     radial-gradient(ellipse, #18303688, transparent 70%);
   flex: 1;
   display: grid;
@@ -198,18 +198,18 @@ h2 {
   overflow: visible;
 }
 .metrics {
-  border-top: 1px solid #283540;
+  border-top: 1px solid #293f3b;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 19px 0;
-  color: #aabac8;
+  color: #abc7c2;
   font-size: 13px;
 }
 .metrics div {
   padding-left: 17px;
 }
 .metrics div + div {
-  border-left: 1px solid #283540;
+  border-left: 1px solid #293f3b;
 }
 .metrics strong {
   display: block;
@@ -231,7 +231,7 @@ label {
   display: block;
   margin: 13px 0;
   font-size: 14px;
-  color: #d4dee8;
+  color: #d5e7e4;
 }
 output {
   float: right;
@@ -276,7 +276,7 @@ input[type="checkbox"] {
   gap: 32px;
 }
 p {
-  color: #becbd7;
+  color: #bfd6d2;
   margin: 8px 0 0;
   overflow-wrap: anywhere;
 }
@@ -287,7 +287,7 @@ summary {
   cursor: pointer;
 }
 footer {
-  border-top: 1px solid #273440;
+  border-top: 1px solid #283f3b;
   padding: 24px 0;
   margin-top: 20px;
 }

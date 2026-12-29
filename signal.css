@@ -1,0 +1,40 @@
+:root{--hot:#ff8757;--ice:#6ee4bd;--line:#ffffff28;--sub:#bdd2c9;scrollbar-color:#197c6c #edeee6}
+body{background:#eeefe7;color:#103934;font-family:Inter,"Segoe UI",Arial,sans-serif}
+body:before{background:linear-gradient(128deg,#ecf4ea66,#fff5df33)}
+#sky,.studio #sky{mask-image:linear-gradient(black 55%,transparent 90%),linear-gradient(to right,transparent 22%,black 54%,black 89%,transparent);mask-composite:intersect}
+header{background:#f5f6eef2;border-bottom:1px solid #0c493b30}
+nav a,nav a:hover,nav a:first-of-type,.return a{color:#143d36}
+nav a:after{background:#ed612c;box-shadow:none}
+nav b svg{stroke:#ed5825}
+#film,#send,#inject,button.action,button.primary,#play,#ai,#help:hover,#export:hover{background:#ff713c;color:#19251d;border:1px solid #e86633;box-shadow:0 4px 15px #cc4e1820;font-weight:650}
+button.action:hover,button.primary:hover,#play:hover,#ai:hover,#film:hover,#send:hover,#inject:hover{background:#ff935c;box-shadow:0 8px 18px #f1582633}
+#progress{background:linear-gradient(90deg,#127663,#ff6d31);box-shadow:none}
+#help,.tabs a,.tabs #export,#case,.studio header #export,.studio .examples button{color:#113f39;background:#fcfdf6eb;border:1px solid #17433744;box-shadow:none}
+.tabs a:hover,.tabs #export:hover,.studio .examples button:hover{background:#d5ebdf;color:#154339}
+#case{font-weight:600}
+h1{color:#0b3934;background:none;letter-spacing:-.068em}
+h1:after{content:".";color:#ff6127}
+.studio h1 em{color:#cf461a}
+.intro small,.intro p,.studio .intro p,#notice,footer,details{color:#24544c;text-shadow:none}
+.intro small:before{background:#f2642c;box-shadow:none}
+#pulse>div{color:#137561;background:#fffff9;border:1px solid #195d4b29;box-shadow:none;border-radius:11px}
+#pulse>div:nth-child(2),#pulse>div:nth-child(4){color:#117864}
+#pulse>div:nth-child(3){color:#de5422}
+#pulse span,#pulse b{color:#123e38}
+.surface,.panel{color:#f0faf5;background:#0c302e;border:1px solid #0a2421;box-shadow:0 10px 20px #233f3310;border-radius:14px}
+.surface:hover,.panel:hover{box-shadow:0 12px 30px #17463821}
+#chart text,.legend,.strip,.surface p,.panel p,.row:first-child{color:#b7d2c8;fill:#b7d2c8}
+#rail a:before,#motion{background:#165b4d}
+#rail:before{background:linear-gradient(#f85b2d var(--pct),#1142373b var(--pct))}
+#rail .here:before,#rail a:hover:before{background:#f85b2d;box-shadow:0 0 0 4px #f5692922}
+dialog,#tip{color:#fafbf6;background:#103735}
+#screen{background:radial-gradient(ellipse at 75% 52%,#165946,#062a28 55%,#041a19)}
+.narrative strong{color:#ff9366}
+.narrative{text-shadow:0 2px 16px #031d1a}
+#thread .mine{background:#206351}
+#map{background:radial-gradient(ellipse,#14776066,transparent 75%)}
+#chart svg>path[fill=none]{filter:none}
+.studio #idea{color:white;background:#103934}.studio form{background:#103934}
+#pulse>div:nth-child(4):after{background:#e6f7ed;box-shadow:none}
+@media(max-width:724px){#sky,.studio #sky{mask-image:linear-gradient(black 48%,transparent 76%),linear-gradient(to right,transparent 50%,black 80%);mask-composite:intersect}.intro h1{max-width:80vw;font-size:clamp(32px,9vw,56px)}}
+#cost0{background:#ffa274}#cost1{background:#7ccdea}#cost2{background:#65e1be}.studio .intro em{color:#bf471f}#maptime{color:#ffa274}.studio .intro h1:after{content:none}#export:hover{color:#062b25!important;background:#b5edce!important}

@@ -1,5 +1,5 @@
 import {ready,suggest} from "./planner.js";
-import { updateScene } from "./scene.js";
+import { updateScene } from "./scene.js?v=6";
 import { simulate, optimize, profiles } from "./sim.js";
 const $ = (id) => document.getElementById(id);
 let base,
@@ -58,7 +58,7 @@ function graph(r) {
     const [a, b] = nodes[i],
       path = "M" + a + " " + b + "L" + x + " " + y;
     const flow = [load, load - r.cached, Math.min(load - r.cached, r.app)][i];
-    out += '<path d="' + path + '" stroke="#42505d" stroke-width="2"/>';
+    out += '<path d="' + path + '" stroke="#435c57" stroke-width="2"/>';
     if (flow && !still.matches)
       for (let k = 0; k < 3; k++)
         out +=
@@ -79,7 +79,7 @@ function graph(r) {
       x +
       " " +
       y +
-      ')" text-anchor="middle"><rect x="-68" y="-56" width="136" height="112" rx="15" fill="#131f29" stroke="' +
+      ')" text-anchor="middle"><rect x="-68" y="-56" width="136" height="112" rx="15" fill="#142824" stroke="' +
       c +
       '" stroke-opacity=".65"/><path transform="translate(0 -25)" d="' +
       icons[i] +
