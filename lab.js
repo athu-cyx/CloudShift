@@ -1,5 +1,6 @@
-import {ready,suggest} from "./planner.js";
+import { ready, suggest } from "./planner.js";
 import {
+  chaotic,
   isolate,
   baseline,
   scenario,
@@ -7,7 +8,8 @@ import {
   search,
   parseCSV,
   csv,
-} from "./engine.js";
+} from "./engine.js?v=5";
+import { controls, paint, frame, solve, updateBase } from "./console.js";
 const $ = (id) => document.getElementById(id),
   fmt = (n) => n.toLocaleString("en-US"),
   money = (n) => "$" + n.toFixed(2),
@@ -15,7 +17,8 @@ const $ = (id) => document.getElementById(id),
     String(Math.floor(i / 60)).padStart(2, "0") +
     ":" +
     String(i % 60).padStart(2, "0");
-let evidence;
+let evidence,
+  pendingPaint = 0;
 let trace = scenario("db"),
   plan = { ...baseline, shards: 3, elastic: true },
   a,
@@ -39,9 +42,16 @@ const faults = {
   node: "One replica down",
   none: "Normal",
 };
+function faultName(s) {
+  return s
+    .split("+")
+    .map((f) => faults[f])
+    .join(" + ");
+}
 function stop() {
   clearInterval(timer);
   timer = null;
+  $("runmap").textContent = "▷ Replay";
   $("play").textContent = "▷ Play";
 }
 function seek(n) {
@@ -51,13 +61,14 @@ function seek(n) {
   const x = a.rows[pos],
     y = b.rows[pos];
   $("strip").innerHTML = [
-    ["Fault", faults[x.fault]],
+    ["Fault", faultName(x.fault)],
     ["Baseline queue", fmt(x.backlog)],
     ["Plan queue", fmt(y.backlog)],
     ["Plan replicas", y.live + " / " + y.active + " online"],
   ]
     .map(([k, v]) => "<span>" + k + "<b>" + v + "</b></span>")
     .join("");
+  frame(x, y, pos, !!timer);
   const cursor = $("cursor");
   if (cursor)
     cursor.setAttribute(
@@ -245,7 +256,7 @@ function refresh(
     peak = a.rows.reduce((p, r) => (r.backlog > p.backlog ? r : p));
   const events = [
     [a.rows[0], "Trace starts"],
-    [fault, fault && faults[fault.fault]],
+    [fault, fault && faultName(fault.fault)],
     [q, q?.limit + " queue starts"],
     [lost, "First expiry"],
     [peak.backlog ? peak : null, "Peak queue · " + fmt(peak.backlog)],
@@ -292,6 +303,7 @@ function refresh(
     })
     .join("");
   $("receipt").textContent = "";
+  paint({ a, b, evidence, trace, budget: +$("budget").value, generation });
   chart();
 }
 $("events").onclick = (e) => {
@@ -306,6 +318,7 @@ $("play").onclick = () => {
   if (timer) return stop();
   if (pos === trace.length - 1) seek(0);
   $("play").textContent = "Ⅱ Pause";
+  $("runmap").textContent = "Ⅱ Pause";
   timer = setInterval(() => {
     seek(pos + 1);
     if (pos === trace.length - 1) stop();
@@ -362,6 +375,9 @@ $("chart").onpointerleave = $("chart").onpointerup = () => {
 new ResizeObserver(chart).observe($("chart"));
 for (const k of ["profile", "replicas", "shards", "cache", "elastic", "budget"])
   $(k).oninput = (e) => {
+    if (k === "budget") {
+      $("cap").textContent = "$" + e.target.value;
+    }
     if (k !== "budget")
       plan[k] =
         k === "profile"
@@ -369,10 +385,15 @@ for (const k of ["profile", "replicas", "shards", "cache", "elastic", "budget"])
           : e.target.type === "checkbox"
             ? e.target.checked
             : +e.target.value;
-    refresh();
+    if (!pendingPaint)
+      pendingPaint = requestAnimationFrame(() => {
+        pendingPaint = 0;
+        refresh();
+      });
   };
 $("case").onchange = (e) => {
   trace = scenario(e.target.value);
+  updateBase(trace);
   $("kind").textContent = "SIMULATION";
   stop();
   pos = 67;
@@ -384,8 +405,20 @@ $("reset").onclick = () => {
   pos = 0;
   refresh("Candidate matches baseline.");
 };
-$("opt").onclick = () => {
-  const { best, eligible } = search(trace, +$("budget").value, plan.profile);
+$("opt").onclick = async () => {
+  const id = generation;
+  $("opt").disabled = true;
+  let result;
+  try {
+    result = await solve(trace, +$("budget").value, plan.profile);
+  } catch {
+    $("status").textContent = "Search failed. Retry.";
+    return;
+  } finally {
+    $("opt").disabled = false;
+  }
+  if (generation !== id) return;
+  const { best, eligible } = result;
   if (best) plan = best.plan;
   refresh(
     best
@@ -406,7 +439,7 @@ $("export").onclick = () =>
     "incident.json",
     JSON.stringify(
       {
-        version: 3,
+        version: 5,
         simulation: true,
         evidence,
         trace,
@@ -428,6 +461,7 @@ async function read(el) {
 $("csv").onchange = async (e) => {
   try {
     trace = parseCSV(await read(e.target));
+    updateBase(trace);
     $("case").selectedIndex = -1;
     $("kind").textContent = "IMPORTED TRACE · SIMULATION";
     $("error").textContent = "CSV loaded. View the updated replay above.";
@@ -440,37 +474,41 @@ $("csv").onchange = async (e) => {
 };
 $("report").onchange = async (e) => {
   try {
-    const sample=e.target.id==='example'
-const {runs}=sample?{
-  "runtime": "v24.24.0",
-  "runs": [
-    {
-      "slots": 2,
-      "requests": 120,
-      "ok": 40,
-      "rejected": 80,
-      "p95AcceptedMs": 50.97,
-      "elapsedMs": 999
-    },
-    {
-      "slots": 6,
-      "requests": 120,
-      "ok": 80,
-      "rejected": 40,
-      "p95AcceptedMs": 57.5,
-      "elapsedMs": 953
-    },
-    {
-      "slots": 10,
-      "requests": 120,
-      "ok": 120,
-      "rejected": 0,
-      "p95AcceptedMs": 49.34,
-      "elapsedMs": 955
-    }
-  ]
-}:JSON.parse(await read(e.target))
-$("origin").textContent=sample?'Recorded example · Node 24 on loopback':'Imported file · Local benchmark' 
+    const sample = e.target.id === "example";
+    const { runs } = sample
+      ? {
+          runtime: "v24.24.0",
+          runs: [
+            {
+              slots: 2,
+              requests: 120,
+              ok: 40,
+              rejected: 80,
+              p95AcceptedMs: 50.97,
+              elapsedMs: 999,
+            },
+            {
+              slots: 6,
+              requests: 120,
+              ok: 80,
+              rejected: 40,
+              p95AcceptedMs: 57.5,
+              elapsedMs: 953,
+            },
+            {
+              slots: 10,
+              requests: 120,
+              ok: 120,
+              rejected: 0,
+              p95AcceptedMs: 49.34,
+              elapsedMs: 955,
+            },
+          ],
+        }
+      : JSON.parse(await read(e.target));
+    $("origin").textContent = sample
+      ? "Recorded example · Node 24 on loopback"
+      : "Imported file · Local benchmark";
     if (
       !Array.isArray(runs) ||
       runs.length !== 3 ||
@@ -513,12 +551,13 @@ $("origin").textContent=sample?'Recorded example · Node 24 on loopback':'Import
     ]);
   } catch {
     $("bars").textContent = "";
-    $("origin").textContent="";measurement = null;
+    $("origin").textContent = "";
+    measurement = null;
     $("measured").textContent =
       "Use the benchmark.json produced by npm run bench.";
   }
 };
-$("example").onclick=$("report").onchange;
+$("example").onclick = $("report").onchange;
 $("ai").onclick = async () => {
   const id = generation,
     started = performance.now();
@@ -526,7 +565,11 @@ $("ai").onclick = async () => {
   $("ai").disabled = true;
   $("why").textContent = "Preparing candidate…";
   try {
-    const result=await suggest($("idea").value,Math.max(...trace.map(r=>r.rps)),mode==='device')
+    const result = await suggest(
+      $("idea").value,
+      Math.max(...trace.map((r) => r.rps)),
+      mode === "device",
+    );
     if (id !== generation) {
       $("why").textContent = "Settings changed. Submit again for this trace.";
       return;
@@ -560,17 +603,37 @@ $("ai").onclick = async () => {
       " shards · " +
       b.success.toFixed(2) +
       "% completed";
-    $("why").textContent = (result.fallback?"Device model unavailable. Using preset. ":"")+p.reason;
+    $("why").textContent =
+      (result.fallback ? "Device model unavailable. Using preset. " : "") +
+      p.reason;
   } catch (e) {
     $("why").textContent = e.message;
   } finally {
     $("ai").disabled = false;
   }
 };
+controls(
+  trace,
+  (rows, i) => {
+    stop();
+    trace = rows;
+    pos = i;
+    refresh("Replay updated. Search again to optimize against these faults.");
+  },
+  (best, budget) => {
+    plan = best.plan;
+    $("budget").value = budget;
+    refresh("Applied Copilot recommendation.");
+  },
+);
 refresh("Try the same traffic with more storage and delayed autoscaling.");
-mode=await ready()?'device':'demo'
-$("provider").textContent=mode==='device'?'On-device AI available. Input stays in your browser.':'Preset mode · Keyword rules run here. On-device AI requires a compatible installed browser model.'
-$("ai").textContent=mode==='device'?'Generate on device ↗':'Try preset candidate ↗'
+mode = (await ready()) ? "device" : "demo";
+$("provider").textContent =
+  mode === "device"
+    ? "On-device AI available. Input stays in your browser."
+    : "Preset mode · Keyword rules run here. On-device AI requires a compatible installed browser model.";
+$("ai").textContent =
+  mode === "device" ? "Generate on device ↗" : "Try preset candidate ↗";
 $("brief").onclick = () =>
   download(
     "incident-review.md",

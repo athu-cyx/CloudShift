@@ -25,9 +25,15 @@ export function parseCSV(raw) {
   if (header.trim() !== "rps,fault" || lines.length < 10 || lines.length > 600)
     throw Error("Use rps,fault with 10–600 one-second rows.");
   return lines.map((l, i) => {
-    if (!/^\d{1,5},(none|node|cache|db)$/.test(l.trim()))
+    if (
+      !/^\d{1,5},(none|(?:node|cache|db)(?:\+(?:node|cache|db)){0,2})$/.test(
+        l.trim(),
+      )
+    )
       throw Error("Invalid row " + (i + 2));
     const [n, fault] = l.trim().split(",");
+    if (new Set(fault.split("+")).size !== fault.split("+").length)
+      throw Error("Duplicate fault");
     if (+n > 10000) throw Error("Maximum 10,000 requests/s at row " + (i + 2));
     return { rps: +n, fault };
   });
@@ -54,14 +60,16 @@ export function replay(plan, trace) {
       pending = 0;
       cool = 0;
     }
-    const live = active - Number(fault === "node");
+    const live = active - Number(fault.includes("node"));
     const cached =
-      plan.cache && fault !== "cache"
+      plan.cache && !fault.includes("cache")
         ? Math.min(2400, Math.floor(hit * rps))
         : 0;
     const origin = rps - cached;
     const compute = live * unit,
-      storage = Math.floor(plan.shards * db * (fault === "db" ? 0.35 : 1));
+      storage = Math.floor(
+        plan.shards * db * (fault.includes("db") ? 0.35 : 1),
+      );
     let capacity = Math.min(compute, storage);
     let loss = 0,
       done = cached;
@@ -102,7 +110,7 @@ export function replay(plan, trace) {
         12,
         Math.max(
           plan.replicas,
-          Math.ceil(origin / (0.8 * unit)) + Number(fault === "node"),
+          Math.ceil(origin / (0.8 * unit)) + Number(fault.includes("node")),
         ),
       );
       if (wanted > active) {
@@ -166,4 +174,32 @@ export function isolate(trace, plan) {
     normalPending: normal.waiting,
     affectedPending: affected.waiting,
   };
+}
+
+export function chaotic(trace, options) {
+  return trace.map((r, i) => {
+    const faults = ["node", "cache", "db"].filter(
+      (k) =>
+        r.fault.includes(k) ||
+        (options[k] && i >= options.start && i < options.end),
+    );
+    return { ...r, fault: faults.join("+") || "none" };
+  });
+}
+export function regionSplit(rate, offline) {
+  const weights = [34, 24, 26, 16].map((n, i) => (i === offline ? 0 : n));
+  const sum = weights.reduce((a, b) => a + b);
+  let total = 0;
+  return weights.map(
+    (n) =>
+      Math.round((rate * (total += n)) / sum) -
+      Math.round((rate * (total - n)) / sum),
+  );
+}
+export function estimate(run, hours, rates) {
+  const avg = run.rows.reduce((s, x) => s + x.active, 0) / run.rows.length;
+  return ["AWS", "Azure", "GCP"].map((name, i) => ({
+    name,
+    value: avg * hours * rates[i],
+  }));
 }

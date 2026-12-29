@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CloudShift / Incident lab</title>
+    <title>CloudShift | Incident lab & AI Copilot</title>
     <link rel="stylesheet" href="./lab.css" />
-    <script type="module" src="./lab.js"></script>
+    <script type="module" src="./lab.js?v=5"></script>
     <link rel="stylesheet" href="./orbit.css" />
-    <script type="module" src="./motion.js"></script>
+    <script type="module" src="./motion.js?v=5"></script>
+    <link rel="stylesheet" href="./console.css" />
   </head>
   <body class="index">
     <div id="progress"></div>
@@ -27,8 +28,8 @@
           >CloudShift</b
         ><a href="#replay">Incident lab</a
         ><a href="./studio.html">3D Studio ↗</a><a href="#bench">Benchmark</a
-        ><a href="#architect">Architect</a><button id="help">Guide</button
-        ><button id="export">↓ Export case</button>
+        ><a href="#assistant">Copilot</a><button id="help">Guide</button
+        ><button id="film">▷ Watch demo</button>
       </nav>
     </header>
     <button
@@ -55,6 +56,11 @@
           <option value="none">04　Traffic surge only</option>
         </select>
       </section>
+      <div class="tabs">
+        <a href="#mapview">◎ Traffic map</a><a href="#chaos">ϟ Chaos</a
+        ><a href="#assistant">✦ Copilot</a><a href="#pricing">◫ Cloud costs</a
+        ><button id="export">↓ Export case</button>
+      </div>
       <div id="pulse" aria-label="Candidate metrics"></div>
       <div class="layout" id="lab">
         <div class="left">
@@ -131,6 +137,107 @@
           <p id="status" role="status"></p>
         </aside>
       </div>
+      <div class="console">
+        <section class="surface" id="mapview">
+          <div class="head">
+            <h2>Global traffic</h2>
+            <small id="maptime"></small>
+          </div>
+          <p>Simulated routing · Select a region to divert its traffic.</p>
+          <div id="map"></div>
+          <div id="regions"></div>
+          <div class="head">
+            <button id="runmap">▶ Replay</button
+            ><button id="restore">Restore routes</button>
+          </div>
+          <p id="routing">
+            Route changes redistribute demand across regions. Total load stays
+            fixed.
+          </p>
+        </section>
+        <section class="surface" id="chaos">
+          <small>FAULT INJECTION</small>
+          <h2>Chaos lab</h2>
+          <p>
+            Layer failures over the selected trace. Existing faults stay in
+            place.
+          </p>
+          <label
+            >Lose one replica<input
+              id="failnode"
+              type="checkbox"
+              checked /></label
+          ><label
+            >Bypass edge cache<input
+              id="failcache"
+              type="checkbox"
+              checked /></label
+          ><label
+            >Throttle storage to 35%<input id="faildb" type="checkbox"
+          /></label>
+          <div class="window">
+            <label
+              >From s<input
+                type="number"
+                id="startSec"
+                min="0"
+                value="60" /></label
+            ><label
+              >Until s<input type="number" id="endSec" min="1" value="95"
+            /></label>
+          </div>
+          <button id="inject">Inject faults ↗</button>
+          <button id="clean">Clear</button>
+          <p id="diff" role="status">The end time is exclusive.</p>
+        </section>
+      </div>
+      <div class="duo">
+        <section class="surface" id="assistant">
+          <small>✦ LOCAL NEURAL MODEL</small>
+          <h2>Incident Copilot</h2>
+          <p>
+            Ask about this simulation in English or Hinglish. A small in-browser
+            model explains the numbers. No login or remote chat service.
+          </p>
+          <div id="thread" role="log" aria-label="Copilot messages"></div>
+          <div id="suggestions">
+            <button>Why did requests expire?</button
+            ><button>Best plan under $310</button
+            ><button>Compare cloud costs</button><button>Abhi kya hai?</button>
+          </div>
+          <form id="chat">
+            <input
+              id="query"
+              aria-label="Ask Copilot"
+              maxlength="280"
+              placeholder="Ask about cost, faults or recovery…"
+              required
+            /><button id="send">Ask ↗</button>
+          </form>
+        </section>
+        <section class="surface" id="pricing">
+          <small>COMPUTE ONLY · USD</small>
+          <h2>Cloud costs</h2>
+          <p>
+            Edit example hourly rates for equivalent instances. These are
+            illustrative inputs, not live quotes.
+          </p>
+          <div id="prices"></div>
+          <label
+            >Hours per month<input
+              id="hours"
+              type="number"
+              min="1"
+              max="744"
+              value="730"
+          /></label>
+          <p id="saving"></p>
+          <p>
+            Uses average active replicas. Storage, network, taxes, credits and
+            discounts excluded.
+          </p>
+        </section>
+      </div>
       <section class="surface evidence">
         <div class="head">
           <h2>Was it the outage?</h2>
@@ -183,12 +290,16 @@ An exam results portal with private scores and a public course catalog</textarea
         <small>03 / LOCAL EXPERIMENT</small>
         <h2>Local HTTP benchmark</h2>
         <p>
-          Load a measured sample from a local Node.js run or import your benchmark.json. Each pool received 120 requests with a simulated 45 ms handler. Green shows accepted requests and orange shows rejections.
+          Load a measured sample from a local Node.js run or import your
+          benchmark.json. Each pool received 120 requests with a simulated 45 ms
+          handler. Green shows accepted requests and orange shows rejections.
         </p>
         <label class="file"
           >Open benchmark<input id="report" type="file" accept=".json"
         /></label>
-        <button id="example">Load measured sample</button><p id="origin" role="status"></p><div id="bars"></div>
+        <button id="example">Load measured sample</button>
+        <p id="origin" role="status"></p>
+        <div id="bars"></div>
         <div id="measured"></div>
       </section>
       <details>
@@ -204,16 +315,41 @@ An exam results portal with private scores and a public course catalog</textarea
           wrong. No cloud resources are created.
         </p>
       </details>
-      <footer><a href="https://github.com/athu-cyx/CloudShift">CloudShift / 04</a> &nbsp; · &nbsp; Atharva Sawarkar</footer>
+      <footer>
+        <a href="https://github.com/athu-cyx/CloudShift">CloudShift / 05</a>
+        &nbsp; · &nbsp; Atharva Sawarkar
+      </footer>
     </main>
     <div id="rail" aria-label="Section shortcuts">
       <a href="#replay" aria-label="Overview"></a
       ><a href="#lab" aria-label="Flow"></a
       ><a href="#results" aria-label="Analysis"></a
-      ><a href="#architect" aria-label="Architect"></a
+      ><a href="#mapview" aria-label="Regions"></a
+      ><a href="#assistant" aria-label="Copilot"></a
       ><a href="#bench" aria-label="Benchmark"></a>
     </div>
+    <dialog id="screen">
+      <div id="cinema">
+        <div class="head">
+          <strong>◈ CloudShift &nbsp; / &nbsp; Incident film</strong
+          ><button id="exitFilm" aria-label="Close demo">✕</button>
+        </div>
+        <div id="frame"></div>
+        <div id="track"><div></div></div>
+        <div class="head">
+          <button id="prev">← Back</button><button id="pauseFilm">Pause</button
+          ><button id="next">Next →</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="guide">
+      <p>
+        Watch demo runs a silent, self-contained incident walkthrough. The map
+        shows simulated traffic. Chaos layers simultaneous faults over your
+        trace. Copilot uses a local intent classifier and a trained GRU language
+        model with simulated metrics. Ask for a recovery budget like “best under
+        $280”. Cloud cost inputs are illustrative.
+      </p>
       <form method="dialog"><button aria-label="Close guide">✕</button></form>
       <small>CLOUDSHIFT / FIELD GUIDE</small>
       <h2>Run your first incident</h2>
@@ -237,7 +373,13 @@ An exam results portal with private scores and a public course catalog</textarea
         fault while keeping the same arrivals. Export case saves the trace and
         results. Interview brief downloads the findings as Markdown.
       </p>
-      <h3>04 · Plan a workload</h3><p>Enter a workload in Architect. DEVICE means an installed browser model generated a plan. PRESET uses keyword rules. The planner changes the profile for both runs. No input is uploaded.</p><h3>05 · Bring traffic</h3>
+      <h3>04 · Plan a workload</h3>
+      <p>
+        Enter a workload in Architect. DEVICE means an installed browser model
+        generated a plan. PRESET uses keyword rules. The planner changes the
+        profile for both runs. No input is uploaded.
+      </p>
+      <h3>05 · Bring traffic</h3>
       <p>
         Download Current CSV, change the request counts, then import it. Use
         10–600 rows, one second per row. Fault values are none, node, cache or
@@ -245,11 +387,11 @@ An exam results portal with private scores and a public course catalog</textarea
       </p>
       <h3>06 · Measure your laptop</h3>
       <p>
-        Run <code>node bench.js</code> with Node 24.2+ in the cloned repository. Open benchmark and
-        pick benchmark.json from the same folder. Each pool receives 120
-        requests. HTTP 503 counts rejected requests. The p95 time covers the
-        fastest 95% of accepted responses. This separate experiment leaves the
-        replay unchanged.
+        Run <code>node bench.js</code> with Node 24.2+ in the cloned repository.
+        Open benchmark and pick benchmark.json from the same folder. Each pool
+        receives 120 requests. HTTP 503 counts rejected requests. The p95 time
+        covers the fastest 95% of accepted responses. This separate experiment
+        leaves the replay unchanged.
       </p>
       <h3>07 · Explore in 3D</h3>
       <p>

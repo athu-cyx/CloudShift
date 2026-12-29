@@ -104,10 +104,10 @@ function draw() {
       [1, "#ffafff00"],
     ]);
   g.restore();
-  for (let j = 0; j < 35; j++) {
-    const z = j / 34;
+  for (let j = 0; j < 22; j++) {
+    const z = j / 21;
     g.beginPath();
-    for (let i = 0; i <= w + 5; i += 5) {
+    for (let i = 0; i <= w + 8; i += 8) {
       const u = i / w,
         phase = u * 13 + 0.8 * z + px * 0.18;
       const v =
@@ -121,7 +121,7 @@ function draw() {
       if (i === 0) g.moveTo(i, v);
       else g.lineTo(i, v);
     }
-    g.lineTo(w + 5, h);
+    g.lineTo(w + 8, h);
     g.lineTo(0, h);
     g.fillStyle =
       "rgb(" + (45 - z * 36) + "," + (30 - z * 21) + "," + (96 - z * 76) + ")";
@@ -135,7 +135,7 @@ function draw() {
   }
 }
 function run(now) {
-  if (now - last > 40) {
+  if (now - last > 49) {
     t += Math.min(0.08, (now - last) / 1000);
     last = now;
     px += (targetX - px) * 0.09;
@@ -146,7 +146,12 @@ function run(now) {
 }
 function sync() {
   cancelAnimationFrame(frame);
-  if (!paused && !document.hidden && scrollY < h + 80)
+  if (
+    !paused &&
+    !document.querySelector("#screen[open]") &&
+    !document.hidden &&
+    scrollY < h + 80
+  )
     frame = requestAnimationFrame(run);
   document.body.classList.toggle("still", paused);
   $("motion").textContent = paused ? "▷" : "Ⅱ";
@@ -156,7 +161,7 @@ function sync() {
   $("motion").setAttribute("aria-label", $("motion").title);
 }
 function size() {
-  const ratio = Math.min(devicePixelRatio, 1.4);
+  const ratio = Math.min(devicePixelRatio, 1.15);
   w = sky.clientWidth;
   h = sky.clientHeight;
   sky.width = w * ratio;
@@ -175,6 +180,7 @@ reduced.onchange = () => {
   sync();
 };
 document.onvisibilitychange = sync;
+document.addEventListener("film", sync);
 document.addEventListener("pointermove", (e) => {
   if (paused || e.pointerType === "touch") return;
   targetX = e.clientX / w - 0.5;
@@ -227,7 +233,20 @@ function scrollUpdate() {
   if (ratio > 0.99) active = sections.at(-1);
   sections.forEach((a) => a.classList.toggle("here", a === active));
 }
-window.addEventListener("scroll", scrollUpdate, { passive: true });
+let queued = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(() => {
+        scrollUpdate();
+        queued = false;
+      });
+    }
+  },
+  { passive: true },
+);
 $("help")?.addEventListener("click", () => $("guide").showModal());
 function sliders() {
   document
