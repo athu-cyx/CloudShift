@@ -38,3 +38,16 @@ dialog,#tip{color:#fafbf6;background:#103735}
 #pulse>div:nth-child(4):after{background:#e6f7ed;box-shadow:none}
 @media(max-width:724px){#sky,.studio #sky{mask-image:linear-gradient(black 48%,transparent 76%),linear-gradient(to right,transparent 50%,black 80%);mask-composite:intersect}.intro h1{max-width:80vw;font-size:clamp(32px,9vw,56px)}}
 #cost0{background:#ffa274}#cost1{background:#7ccdea}#cost2{background:#65e1be}.studio .intro em{color:#bf471f}#maptime{color:#ffa274}.studio .intro h1:after{content:none}#export:hover{color:#062b25!important;background:#b5edce!important}
+
+/* Native menus can inherit foreground and background from different themes. */
+#case { color-scheme: light; }
+#case option { color: #113f39; background-color: #fcfdf6; }
+#profile { color-scheme: dark; }
+#profile option { color: #eefefb; background-color: #182a27; }
+#case:focus-visible, footer a:focus-visible { outline: 3px solid #106556; outline-offset: 3px; }
+#profile:focus-visible { outline: 3px solid #8ffae7; outline-offset: 3px; }
+footer a:any-link { color: #145749; text-decoration: underline; text-underline-offset: 3px; }
+footer a:hover { color: #92360f; }
+.transport button { flex: none; white-space: nowrap; }
+#speed { min-width: 4em; }
+#scrub { flex: 1 1 0; min-width: 0; }
