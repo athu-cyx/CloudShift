@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CloudShift / Incident lab</title>
+    <link rel="stylesheet" href="./lab.css" />
+    <script type="module" src="./lab.js"></script>
+    <link rel="stylesheet" href="./orbit.css" />
+    <script type="module" src="./motion.js"></script>
+  </head>
+  <body class="index">
+    <div id="progress"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <header>
+      <nav>
+        <b
+          ><svg
+            width="31"
+            height="31"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="#b69cff"
+            stroke-width="4"
+          >
+            <path d="M1 13L16 4L31 13M1 21L16 12L31 21M1 29L16 20L31 29" /></svg
+          >CloudShift</b
+        ><a href="#replay">Incident lab</a
+        ><a href="./studio.html">3D Studio ↗</a><a href="#bench">Benchmark</a
+        ><a href="#architect">Architect</a><button id="help">Guide</button
+        ><button id="export">↓ Export case</button>
+      </nav>
+    </header>
+    <button
+      id="motion"
+      title="Pause background motion"
+      aria-label="Pause background motion"
+    >
+      Ⅱ
+    </button>
+    <main id="replay">
+      <section class="intro">
+        <div>
+          <small
+            >INCIDENT REPLAY &nbsp; / &nbsp;
+            <span id="kind">SIMULATION</span></small
+          >
+          <h1 id="name">Results day</h1>
+          <p id="desc"></p>
+        </div>
+        <select aria-label="Choose incident" id="case">
+          <option value="db">01　Database slowdown</option>
+          <option value="cache">02　Cache blackout</option>
+          <option value="node">03　Replica failure</option>
+          <option value="none">04　Traffic surge only</option>
+        </select>
+      </section>
+      <div id="pulse" aria-label="Candidate metrics"></div>
+      <div class="layout" id="lab">
+        <div class="left">
+          <section class="surface">
+            <div class="head">
+              <h2>Request flow</h2>
+              <small id="time"></small>
+            </div>
+            <div class="legend">
+              <i>Incoming</i><i>Baseline</i><i>Candidate</i><span>req / s</span>
+            </div>
+            <div class="scope">
+              <div id="chart"></div>
+              <div id="tip" hidden></div>
+            </div>
+            <div class="transport">
+              <button id="play" aria-label="Toggle playback">▷ Play</button
+              ><input
+                type="range"
+                id="scrub"
+                aria-label="Replay time"
+                min="0"
+              /><button id="speed">4×</button>
+            </div>
+            <div class="strip" id="strip"></div>
+          </section>
+          <section class="surface results" id="results">
+            <div class="head">
+              <h2>Full trace comparison</h2>
+              <small>MODELLED</small>
+            </div>
+            <div id="summary"></div>
+            <p id="finding"></p>
+          </section>
+        </div>
+        <aside class="surface">
+          <div class="head">
+            <h2>Recovery plan</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label
+            >Workload<select id="profile">
+              <option value="education">Education</option>
+              <option value="commerce">Commerce</option>
+              <option value="streaming">Streaming</option>
+              <option value="inference">AI inference</option>
+              <option value="social">Social feed</option>
+            </select></label
+          >
+          <label
+            >Replica floor <output id="rep"></output
+            ><input type="range" min="1" max="12" id="replicas"
+          /></label>
+          <label
+            >Storage shards <output id="sha"></output
+            ><input type="range" min="1" max="6" id="shards"
+          /></label>
+          <label>Edge cache<input id="cache" type="checkbox" /></label>
+          <label
+            >Autoscale <em>10s delay</em><input type="checkbox" id="elastic"
+          /></label>
+          <hr />
+          <label
+            >Monthly ceiling <output id="cap"></output
+            ><input
+              id="budget"
+              type="range"
+              min="80"
+              max="1450"
+              step="10"
+              value="310"
+          /></label>
+          <button class="action" id="opt">Search 288 plans →</button>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+      <section class="surface evidence">
+        <div class="head">
+          <h2>Was it the outage?</h2>
+          <small>CONTROLLED REPLAY</small>
+        </div>
+        <p>
+          Same arrivals and baseline policy. Remove only the injected fault.
+        </p>
+        <div id="control"></div>
+        <p id="effect"></p>
+        <button id="brief">↓ Interview brief · Markdown</button>
+      </section>
+      <section class="surface evidence">
+        <div class="head">
+          <h2>Incident timeline</h2>
+          <small>BASELINE · JUMP TO EVENT</small>
+        </div>
+        <div id="events"></div>
+      </section>
+      <div class="pair" id="architect">
+        <section class="surface">
+          <small>01 / ARCHITECT</small>
+          <h2>Architect</h2>
+          <p id="provider"></p>
+          <textarea
+            id="idea"
+            maxlength="310"
+            aria-label="Application description"
+          >
+An exam results portal with private scores and a public course catalog</textarea
+          ><button id="ai">Build a plan ↗</button>
+          <div id="receipt" role="status"></div>
+          <p id="why" role="status"></p>
+        </section>
+        <section class="surface">
+          <small>02 / DATA</small>
+          <h2>Replay your own traffic</h2>
+          <p>
+            Import 10–600 seconds of aggregate traffic as CSV. Each row contains
+            a request count and fault. Keep personal data out.
+          </p>
+          <button id="sample">↓ Current CSV</button>
+          <label class="file"
+            >Import CSV<input type="file" id="csv" accept=".csv"
+          /></label>
+          <p id="error" role="alert"></p>
+        </section>
+      </div>
+      <section class="surface" id="bench">
+        <small>03 / LOCAL EXPERIMENT</small>
+        <h2>Local HTTP benchmark</h2>
+        <p>
+          Load a measured sample from a local Node.js run or import your benchmark.json. Each pool received 120 requests with a simulated 45 ms handler. Green shows accepted requests and orange shows rejections.
+        </p>
+        <label class="file"
+          >Open benchmark<input id="report" type="file" accept=".json"
+        /></label>
+        <button id="example">Load measured sample</button><p id="origin" role="status"></p><div id="bars"></div>
+        <div id="measured"></div>
+      </section>
+      <details>
+        <summary>Model assumptions & limits</summary>
+        <p>
+          The baseline has three replicas, one shard and caching. Both plans use
+          the same workload and arrival trace. One node can fail, a cache can
+          drop to zero hits, or storage can fall to 35% capacity. FIFO requests
+          expire after two extra seconds. Completions can exceed arrivals while
+          draining the queue. Pending requests remain separate from drops. Cost
+          is an average monthly equivalent over the trace in fictional dollars.
+          The ceiling applies to search only. A model recommendation can be
+          wrong. No cloud resources are created.
+        </p>
+      </details>
+      <footer><a href="https://github.com/athu-cyx/CloudShift">CloudShift / 04</a> &nbsp; · &nbsp; Atharva Sawarkar</footer>
+    </main>
+    <div id="rail" aria-label="Section shortcuts">
+      <a href="#replay" aria-label="Overview"></a
+      ><a href="#lab" aria-label="Flow"></a
+      ><a href="#results" aria-label="Analysis"></a
+      ><a href="#architect" aria-label="Architect"></a
+      ><a href="#bench" aria-label="Benchmark"></a>
+    </div>
+    <dialog id="guide">
+      <form method="dialog"><button aria-label="Close guide">✕</button></form>
+      <small>CLOUDSHIFT / FIELD GUIDE</small>
+      <h2>Run your first incident</h2>
+      <h3>01 · Replay the trace</h3>
+      <p>
+        Choose an incident beside the title. Press Play, drag the graph, or tap
+        a timeline event. Incoming is demand. Baseline and Candidate show
+        completions per second. The shaded band marks the injected fault. A
+        queue can drain faster than traffic arrives.
+      </p>
+      <h3>02 · Change capacity</h3>
+      <p>
+        Replica floor sets minimum compute. Shards add database capacity. Edge
+        cache serves eligible public reads. Autoscale reacts after 10 seconds.
+        Search tries 288 policies under the monthly ceiling and picks most
+        completions, breaking ties on price.
+      </p>
+      <h3>03 · Check the cause</h3>
+      <p>
+        Compare expired and pending requests. Controlled replay removes the
+        fault while keeping the same arrivals. Export case saves the trace and
+        results. Interview brief downloads the findings as Markdown.
+      </p>
+      <h3>04 · Plan a workload</h3><p>Enter a workload in Architect. DEVICE means an installed browser model generated a plan. PRESET uses keyword rules. The planner changes the profile for both runs. No input is uploaded.</p><h3>05 · Bring traffic</h3>
+      <p>
+        Download Current CSV, change the request counts, then import it. Use
+        10–600 rows, one second per row. Fault values are none, node, cache or
+        db.
+      </p>
+      <h3>06 · Measure your laptop</h3>
+      <p>
+        Run <code>node bench.js</code> with Node 24.2+ in the cloned repository. Open benchmark and
+        pick benchmark.json from the same folder. Each pool receives 120
+        requests. HTTP 503 counts rejected requests. The p95 time covers the
+        fastest 95% of accepted responses. This separate experiment leaves the
+        replay unchanged.
+      </p>
+      <h3>07 · Explore in 3D</h3>
+      <p>
+        Studio has a separate single-load model. Drag to rotate, spike traffic,
+        disable a replica, then optimize. Its search evaluates 144 static
+        configurations.
+      </p>
+    </dialog>
+  </body>
+</html>

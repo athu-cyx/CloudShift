@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CloudShift • Architecture Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./orbit.css" />
+    <script type="module" src="./motion.js"></script>
+  </head>
+  <body class="studio">
+    <div id="progress"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <header>
+      <div>
+        <strong
+          ><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <path d="M18 2 35 11 18 20 1 11Z" fill="#b099ff" />
+            <path
+              d="M2 18 18 27 34 18M2 25 18 34 34 25"
+              stroke="#b099ff"
+              fill="none"
+              stroke-width="3"
+            /></svg
+          >CloudShift</strong
+        ><span class="return"
+          ><a href="./" style="color: inherit">← Incident lab</a></span
+        ><button id="export">Export report ↗</button>
+      </div>
+    </header>
+    <button
+      id="motion"
+      title="Pause background motion"
+      aria-label="Pause background motion"
+    >
+      Ⅱ
+    </button>
+    <main>
+      <div class="intro">
+        <h1>Build for the <em>spike.</em></h1>
+        <p>
+          Describe an app. Stress its architecture. Find the cheapest
+          configuration that keeps up.
+        </p>
+      </div>
+      <form>
+        <input
+          id="idea"
+          required
+          maxlength="500"
+          aria-label="Your app idea"
+          value="Exam results for 5,000 students"
+        /><button class="primary" id="generate">Build plan ↗</button>
+      </form>
+      <div class="examples">
+        <button>Exam results</button><button>Flash sale</button
+        ><button>Live streaming</button><button>AI assistant</button
+        ><button>Social feed</button>
+      </div>
+      <div id="notice" role="status"></div>
+      <section class="workspace">
+        <div class="map panel">
+          <div class="top">
+            <h2 id="title"></h2>
+            <span class="badge" id="state"></span>
+          </div>
+          <div class="tools">
+            <button id="view">2D map</button
+            ><button id="freeze">Pause motion</button
+            ><span>Drag to rotate</span>
+          </div>
+          <div class="canvas">
+            <canvas
+              id="world"
+              tabindex="0"
+              aria-label="3D topology. Drag or use left and right arrows to rotate."
+            ></canvas>
+            <svg
+              id="graph"
+              viewBox="0 0 700 330"
+              role="img"
+              aria-label="Animated traffic flow from clients through edge cache to compute and storage"
+            ></svg>
+          </div>
+          <div class="metrics">
+            <div>Served / sec<strong id="served"></strong></div>
+            <div>Success<strong id="success"></strong></div>
+            <div>Dropped / sec<strong id="loss"></strong></div>
+            <div>Model $ / mo<strong id="price"></strong></div>
+          </div>
+        </div>
+        <aside class="panel">
+          <div class="top">
+            <h2>Stress test</h2>
+            <button id="reset">Reset ↺</button>
+          </div>
+          <label
+            >Requests / sec <output id="num"></output
+            ><input
+              type="range"
+              min="100"
+              max="5000"
+              step="50"
+              value="1400"
+              id="load"
+          /></label>
+          <div class="row">
+            <button id="spike">⚡ Traffic spike</button
+            ><button id="outage" aria-pressed="false">Disable 1 node</button>
+          </div>
+          <label
+            >Compute replicas <output id="rep"></output
+            ><input type="range" min="1" max="12" id="replicas"
+          /></label>
+          <label
+            >Storage shards <output id="sha"></output
+            ><input type="range" min="1" max="6" id="shards"
+          /></label>
+          <label class="switch"
+            >Edge cache <input id="cache" type="checkbox"
+          /></label>
+          <button class="primary" id="balance">Optimize capacity →</button>
+        </aside>
+      </section>
+      <div class="analysis panel">
+        <div>
+          <small id="source"></small>
+          <p id="reason"></p>
+        </div>
+        <div>
+          <small>CAPACITY REVIEW</small>
+          <p id="review"></p>
+          <p id="delta" role="status"></p>
+        </div>
+      </div>
+      <details>
+        <summary>How this simulation works</summary>
+        <p id="math"></p>
+        <p>
+          All capacity and cost figures are illustrative. This lab does not
+          provision infrastructure or send test traffic. The optimizer evaluates
+          144 combinations, minimizing dropped requests first and modeled cost
+          second. It assumes public reads can be cached. Check that assumption
+          before adopting a plan.
+        </p>
+      </details>
+      <footer>Built by Atharva Sawarkar <span>CloudShift / 01</span></footer>
+    </main>
+  </body>
+</html>
